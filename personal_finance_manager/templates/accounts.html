@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Accounts · FinTrack{% endblock %}
+{% block content %}
+<header class="topbar"><div><p class="eyebrow">WHERE YOU KEEP MONEY</p><h1>Accounts</h1><p class="muted">Manage cash, bank and other account balances.</p></div></header>
+<section class="panel form-panel"><h2>Add an account</h2><form method="post" class="inline-form">
+<label>Account name<input name="name" placeholder="Savings account" maxlength="80" required></label>
+<label>Opening balance (₹)<input type="number" name="opening_balance" step="0.01" value="0" required></label>
+<button class="btn primary form-submit">Add account</button></form></section>
+<section class="account-grid">{% for a in accounts %}<article class="panel account-card"><div class="account-icon">▣</div><p class="muted">{{ a.name }}</p><h2>₹{{ "%.2f"|format(a.balance) }}</h2><small class="muted">Opening balance: ₹{{ "%.2f"|format(a.opening_balance) }}</small></article>{% endfor %}</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Savings goals · FinTrack{% endblock %}
+{% block content %}
+<header class="topbar"><div><p class="eyebrow">SAVE WITH PURPOSE</p><h1>Savings goals</h1><p class="muted">Turn your plans into achievable milestones.</p></div></header>
+<section class="panel form-panel"><h2>Create a savings goal</h2><form method="post" class="inline-form">
+<label>Goal name<input name="name" placeholder="Emergency fund" maxlength="100" required></label>
+<label>Target amount (₹)<input type="number" name="target_amount" min="0.01" step="0.01" required></label>
+<label>Already saved (₹)<input type="number" name="saved_amount" min="0" step="0.01" value="0"></label>
+<label>Target date<input type="date" name="target_date"></label>
+<button class="btn primary form-submit">Create goal</button></form></section>
+<section class="goal-grid">{% for g in goals %}{% set pct = (g.saved_amount / g.target_amount * 100) %}<article class="panel goal-card"><div class="goal-symbol">◎</div><h2>{{ g.name }}</h2><p class="muted">Target{% if g.target_date %} · {{ g.target_date }}{% endif %}</p><div class="goal-amount">₹{{ "%.2f"|format(g.saved_amount) }} <small>of ₹{{ "%.2f"|format(g.target_amount) }}</small></div><div class="bar-track"><div class="bar-fill" style="width:{{ [pct,100]|min }}%"></div></div><p class="muted">{{ "%.0f"|format(pct) }}% completed</p><form method="post" action="{{ url_for('add_to_goal',goal_id=g.id) }}" class="contribute"><input type="number" name="amount" min="0.01" step="0.01" placeholder="Add amount ₹" required><button class="btn secondary">＋ Add</button></form></article>{% else %}<div class="panel empty-state"><strong>No savings goals yet</strong><p>Create a goal to track your progress.</p></div>{% endfor %}</section>
+{% endblock %}

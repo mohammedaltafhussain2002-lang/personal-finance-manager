@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Reports · FinTrack{% endblock %}
+{% block content %}
+<header class="topbar"><div><p class="eyebrow">UNDERSTAND YOUR MONEY</p><h1>Reports</h1><p class="muted">Review income and spending for a selected month.</p></div><a class="btn secondary" href="{{ url_for('export_csv') }}">↓ Export CSV</a></header>
+<section class="panel form-panel"><form method="get" class="inline-form"><label>Choose month<input type="month" name="month" value="{{ month }}" required></label><button class="btn primary form-submit">View report</button></form></section>
+<section class="stats-grid two-stats"><article class="stat-card"><div class="stat-head">Income</div><div class="stat-value positive">₹{{ "%.2f"|format(summary.income) }}</div></article><article class="stat-card"><div class="stat-head">Expenses</div><div class="stat-value negative">₹{{ "%.2f"|format(summary.expense) }}</div></article></section>
+<section class="panel"><h2>Expense categories · {{ month }}</h2>{% if categories %}{% set max_total=categories[0].total %}{% for c in categories %}<div class="bar-row"><div class="bar-label"><span>{{ c.category }}</span><strong>₹{{ "%.2f"|format(c.total) }}</strong></div><div class="bar-track"><div class="bar-fill" style="width:{{ (c.total/max_total*100)|round|int }}%"></div></div></div>{% endfor %}{% else %}<div class="empty-state compact"><p>No expense records for this month.</p></div>{% endif %}</section>
+{% endblock %}

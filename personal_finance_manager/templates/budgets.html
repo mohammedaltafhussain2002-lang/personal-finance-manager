@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Budgets · FinTrack{% endblock %}
+{% block content %}
+<header class="topbar"><div><p class="eyebrow">SPENDING PLAN</p><h1>Budgets</h1><p class="muted">Set category limits and keep spending on track.</p></div></header>
+<section class="panel form-panel"><h2>Create or update a monthly budget</h2><form method="post" class="inline-form">
+<label>Expense category<select name="category_id" required>{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+<label>Month<input type="month" name="month" value="{{ current_month }}" required></label>
+<label>Budget amount (₹)<input type="number" name="amount" min="0.01" step="0.01" placeholder="5000" required></label>
+<button class="btn primary form-submit">Save budget</button></form></section>
+<section class="panel"><div class="panel-heading"><div><h2>Your budgets</h2><p class="muted">Actual expenses are matched by category and month.</p></div></div>
+{% if budgets %}<div class="budget-list">{% for b in budgets %}{% set pct = (b.spent / b.amount * 100) %}<div class="budget-item"><div class="budget-title"><div><strong>{{ b.category or 'Category removed' }}</strong><small>{{ b.month }}</small></div><strong>₹{{ "%.2f"|format(b.spent) }} <span class="muted">/ ₹{{ "%.2f"|format(b.amount) }}</span></strong></div><div class="bar-track"><div class="bar-fill {{ 'over' if pct>100 else '' }}" style="width:{{ [pct,100]|min }}%"></div></div><small class="{{ 'negative' if pct>100 else 'muted' }}">{{ "%.0f"|format(pct) }}% used{% if pct>100 %} · Over budget{% endif %}</small></div>{% endfor %}</div>{% else %}<div class="empty-state"><strong>No budgets yet</strong><p>Create a category budget to start tracking spending limits.</p></div>{% endif %}
+</section>
+{% endblock %}

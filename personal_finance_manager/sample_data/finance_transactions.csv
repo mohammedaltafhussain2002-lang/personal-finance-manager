@@ -1,0 +1,11 @@
+Date,Type,Amount,Category,Account,Note
+04-12-2026,expense,500,Shopping,Bank account,Clothes
+04-12-2026,expense,300,Health,Bank account,Medicines
+04-12-2026,income,1500,Other income,Bank account,Cashback and rewards
+04-12-2026,income,3000,Other income,Bank account,Savings account interest
+03-12-2026,expense,850,Bills,Bank account,Electricity bill
+03-12-2026,income,2000,Business,Bank account,Small business earnings
+02-12-2026,expense,120,Transport,Bank account,Bus fare
+02-12-2026,income,5000,Freelance,Bank account,Freelance project
+01-12-2026,expense,250,Food,Bank account,Breakfast and lunch
+01-12-2026,income,25000,Salary,Bank account,Monthly salary

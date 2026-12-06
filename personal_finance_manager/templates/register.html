@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Create account · FinTrack{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <div class="brand auth-brand">Fin<span>Track</span></div>
+  <p class="eyebrow">GET STARTED</p><h1>Create your account</h1>
+  <p class="muted">Your personal finance overview starts here.</p>
+  <form method="post" class="form-stack">
+    <label>Full name<input name="name" placeholder="Your name" required maxlength="80" autocomplete="name"></label>
+    <label>Email address<input type="email" name="email" placeholder="you@example.com" required autocomplete="email"></label>
+    <label>Password<input type="password" name="password" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password"></label>
+    <button class="btn primary full">Create account</button>
+  </form>
+  <p class="auth-foot">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+</div>
+{% endblock %}
